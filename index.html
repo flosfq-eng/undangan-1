@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAKA & ALYA — 20.09.2027</title>
+
+    <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0E0F12',
+                        alabaster: '#F5F5F7',
+                        champagne: '#E2D4B7',
+                        sage: '#8FA893',
+                    },
+                    letterSpacing: {
+                        tightest: '-0.03em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Variabel Tema Dinamis: Obsidian Dark & Alabaster Light */
+        :root {
+            --bg-main: #F5F5F7;
+            --text-main: #0E0F12;
+            --text-muted: rgba(14, 15, 18, 0.62);
+            --bento-bg: rgba(255, 255, 255, 0.72);
+            --bento-border: rgba(14, 15, 18, 0.09);
+            --bento-hover: rgba(255, 255, 255, 0.92);
+            --dock-bg: rgba(255, 255, 255, 0.78);
+            --grid-line: rgba(14, 15, 18, 0.045);
+            --accent-pill: #0E0F12;
+            --accent-pill-text: #F5F5F7;
+        }
+
+        html.dark {
+            --bg-main: #0E0F12;
+            --text-main: #F5F5F7;
+            --text-muted: rgba(245, 245, 247, 0.62);
+            --bento-bg: rgba(255, 255, 255, 0.04);
+            --bento-border: rgba(255, 255, 255, 0.12);
+            --bento-hover: rgba(255, 255, 255, 0.075);
+            --dock-bg: rgba(20, 22, 27, 0.78);
+            --grid-line: rgba(255, 255, 255, 0.04);
+            --accent-pill: #E2D4B7;
+            --accent-pill-text: #0E0F12;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.45s ease;
+            overflow-x: hidden;
+        }
+
+        body.gate-locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Grid Geometris Tipis */
+        .geo-grid {
+            background-size: 44px 44px;
+            background-image: 
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+        }
+
+        /* Bento Card Frosted Glass */
+        .bento-card {
+            background: var(--bento-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--bento-border);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .bento-card:hover {
+            background: var(--bento-hover);
+            border-color: rgba(226, 212, 183, 0.35);
+        }
+
+        /* Floating Dock macOS/iOS Style */
+        .floating-dock {
+            background: var(--dock-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--bento-border);
+            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Aurora Mesh Animation untuk Cover Gate */
+        @keyframes auroraDrift {
+            0% { transform: translate(0%, 0%) scale(1) rotate(0deg); }
+            50% { transform: translate(4%, -4%) scale(1.08) rotate(8deg); }
+            100% { transform: translate(0%, 0%) scale(1) rotate(0deg); }
+        }
+        .aurora-blob {
+            animation: auroraDrift 14s ease-in-out infinite;
+        }
+        .aurora-blob-delay {
+            animation: auroraDrift 18s ease-in-out infinite reverse;
+        }
+
+        /* Transisi Cover Gate */
+        #cover-gate {
+            transition: transform 1s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.8s ease;
+        }
+        #cover-gate.unlocked {
+            transform: translateY(-102%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Equalizer Bar Musik */
+        @keyframes eqPulse {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .eq-bar {
+            width: 2.5px;
+            border-radius: 9999px;
+            transition: height 0.2s ease;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqPulse 0.8s ease-in-out infinite 0.0s; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqPulse 0.6s ease-in-out infinite 0.2s; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqPulse 0.9s ease-in-out infinite 0.1s; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqPulse 0.7s ease-in-out infinite 0.3s; }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Toast Notification */
+        #toast-pill {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+        }
+        #toast-pill.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="gate-locked geo-grid antialiased selection:bg-champagne selection:text-obsidian">
+
+    <!-- =========================================================
+         1. INTERACTIVE COVER GATE (FULLSCREEN MODERN)
+    ========================================================== -->
+    <section id="cover-gate" class="fixed inset-0 z-50 flex flex-col justify-between p-5 sm:p-10 bg-obsidian text-alabaster overflow-hidden">
+        <!-- Aurora Mesh Glow & Geometric Grid -->
+        <div class="absolute inset-0 geo-grid opacity-80 pointer-events-none"></div>
+        <div class="aurora-blob absolute -top-28 -left-24 w-[26rem] h-[26rem] sm:w-[36rem] sm:h-[36rem] rounded-full bg-champagne/20 blur-[110px] pointer-events-none"></div>
+        <div class="aurora-blob-delay absolute -bottom-32 -right-24 w-[26rem] h-[26rem] sm:w-[36rem] sm:h-[36rem] rounded-full bg-sage/25 blur-[110px] pointer-events-none"></div>
+
+        <!-- Bar Atas: Badge Tanggal & Lokasi -->
+        <div class="relative z-10 flex items-center justify-between max-w-5xl w-full mx-auto">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.12] text-[11px] font-medium tracking-[0.22em] uppercase text-champagne">
+                <span class="w-1.5 h-1.5 rounded-full bg-sage animate-pulse"></span>
+                20 . 09 . 2027 — JAKARTA
+            </span>
+            <span class="hidden sm:inline-block text-xs tracking-[0.2em] uppercase text-white/45 font-mono">
+                EDITION 09 // 27
+            </span>
+        </div>
+
+        <!-- Tengah: Tipografi Nama Mempelai & Kartu Tamu Personal -->
+        <div class="relative z-10 max-w-4xl w-full mx-auto my-auto text-center py-6">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-sage font-medium mb-4">
+                The Wedding Celebration of
+            </p>
+
+            <h1 class="font-display font-bold text-6xl sm:text-8xl md:text-9xl tracking-tightest leading-[0.9] text-alabaster mb-8">
+                RAKA <span class="text-champagne font-medium">&amp;</span> ALYA
+            </h1>
+
+            <!-- Kartu Sapaan Tamu Dinamis (?to=Nama+Tamu) -->
+            <div class="max-w-md mx-auto rounded-3xl bg-white/[0.05] backdrop-blur-xl border border-white/[0.12] p-6 sm:p-7 shadow-2xl">
+                <p class="text-[11px] uppercase tracking-[0.25em] text-white/50 mb-1.5">
+                    Kepada Yth. Bapak/Ibu/Saudara/i
+                </p>
+                <p id="gate-guest-name" class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-champagne">
+                    Tamu Spesial
+                </p>
+                <p class="text-xs text-white/55 mt-2">
+                    Kami mengundang Anda untuk hadir merayakan hari bahagia kami.
+                </p>
+
+                <button 
+                    id="unlock-btn"
+                    class="mt-6 w-full group inline-flex items-center justify-center gap-2.5 rounded-full bg-champagne hover:bg-alabaster text-obsidian font-semibold text-xs sm:text-sm tracking-wide py-3.5 px-7 transition-all duration-300 shadow-lg shadow-champagne/10 active:scale-[0.98]"
+                >
+                    <span>Buka Undangan</span>
+                    <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bar Bawah Cover -->
+        <div class="relative z-10 text-center text-[11px] tracking-[0.25em] uppercase text-white/40">
+            Glass House &bull; Menteng, Jakarta Pusat
+        </div>
+    </section>
+
+    <!-- =========================================================
+         2. KONTEN UTAMA KINETIC BENTO GRID
+    ========================================================== -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-32 space-y-5">
+
+        <!-- SECTION A: HERO & LIVE COUNTDOWN BENTO -->
+        <section id="sec-hero" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+            <!-- Kartu Utama Hero (7 Kolom) -->
+            <div class="lg:col-span-7 bento-card rounded-[2rem] p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden reveal">
+                <div class="absolute -right-16 -top-16 w-60 h-60 rounded-full bg-champagne/15 blur-3xl pointer-events-none"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-8">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sage/15 text-sage border border-sage/30 text-xs font-medium">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Save The Date</span>
+                    </span>
+                    <span class="text-xs font-mono opacity-60">20 SEPTEMBER 2027</span>
+                </div>
+
+                <div>
+                    <h2 class="font-display font-bold text-4xl sm:text-6xl tracking-tightest leading-[0.98] mb-4">
+                        Dua Langkah,<br>
+                        <span class="text-sage">Satu Tujuan.</span>
+                    </h2>
+                    <p class="text-sm sm:text-base opacity-70 leading-relaxed max-w-lg">
+                        Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan resepsi pernikahan putra-putri kami. Kehadiran Anda adalah kehormatan bagi kami.
+                    </p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-current/10 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-widest opacity-50">Lokasi Utama</p>
+                        <p class="text-sm font-semibold">Glass House, Menteng — Jakarta</p>
+                    </div>
+                    <a href="#sec-acara" class="inline-flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-full bg-obsidian text-alabaster dark:bg-champagne dark:text-obsidian hover:opacity-90 transition-opacity">
+                        <span>Lihat Jadwal</span>
+                        <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kartu Live Countdown + Progress Bar (5 Kolom) -->
+            <div class="lg:col-span-5 bento-card rounded-[2rem] p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden reveal">
+                <div class="absolute -left-12 -bottom-12 w-52 h-52 rounded-full bg-sage/15 blur-3xl pointer-events-none"></div>
+
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.22em] text-sage font-semibold">Countdown</p>
+                        <h3 class="font-display font-bold text-2xl tracking-tightest">Menuju Hari-H</h3>
+                    </div>
+                    <div class="w-10 h-10 rounded-2xl bg-champagne/15 border border-champagne/30 flex items-center justify-center text-champagne">
+                        <i data-lucide="hourglass" class="w-5 h-5"></i>
+                    </div>
+                </div>
+
+                <!-- 4 Kotak Angka Monospace Besar -->
+                <div class="grid grid-cols-4 gap-2.5 my-2">
+                    <div class="rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] border border-current/10 py-4 px-1 text-center">
+                        <span id="cd-days" class="block font-display font-bold text-2xl sm:text-4xl tracking-tightest tabular-nums">00</span>
+                        <span class="block text-[10px] uppercase tracking-wider opacity-55 mt-1">Hari</span>
+                    </div>
+                    <div class="rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] border border-current/10 py-4 px-1 text-center">
+                        <span id="cd-hours" class="block font-display font-bold text-2xl sm:text-4xl tracking-tightest tabular-nums">00</span>
+                        <span class="block text-[10px] uppercase tracking-wider opacity-55 mt-1">Jam</span>
+                    </div>
+                    <div class="rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] border border-current/10 py-4 px-1 text-center">
+                        <span id="cd-mins" class="block font-display font-bold text-2xl sm:text-4xl tracking-tightest tabular-nums">00</span>
+                        <span class="block text-[10px] uppercase tracking-wider opacity-55 mt-1">Menit</span>
+                    </div>
+                    <div class="rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] border border-current/10 py-4 px-1 text-center">
+                        <span id="cd-secs" class="block font-display font-bold text-2xl sm:text-4xl tracking-tightest tabular-nums text-sage">00</span>
+                        <span class="block text-[10px] uppercase tracking-wider opacity-55 mt-1">Detik</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar Menuju Hari-H -->
+                <div class="mt-6">
+                    <div class="flex items-center justify-between text-xs mb-2">
+                        <span class="opacity-60">Progres Persiapan</span>
+                        <span id="cd-percent" class="font-mono font-semibold text-sage">0%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                        <div id="cd-progress-bar" class="h-full rounded-full bg-gradient-to-r from-sage to-champagne transition-all duration-700" style="width: 75%;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION B: PROFIL MEMPELAI (ASYMMETRIC SPLIT BENTO CARDS) -->
+        <section id="sec-mempelai" class="pt-4">
+            <div class="flex items-end justify-between mb-4 px-1 reveal">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-sage font-semibold">The Couple</p>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tightest">Mempelai</h2>
+                </div>
+                <span class="text-xs opacity-55 font-mono">01 / PROFIL</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+                <!-- Kartu Mempelai Pria (6 Kolom) -->
+                <div class="md:col-span-6 bento-card rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <!-- Monogram Geometris Modern R -->
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-champagne/30 to-sage/20 border border-champagne/40 flex items-center justify-center">
+                                <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none">
+                                    <rect x="6" y="6" width="36" height="36" rx="10" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.4"/>
+                                    <path d="M18 33V15H26.5C29.5 15 31.5 16.8 31.5 19.5C31.5 22.2 29.5 24 26.5 24H18M25.5 24L31.5 33" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-black/[0.05] dark:bg-white/[0.06] text-[11px] uppercase tracking-widest font-medium">
+                                The Groom
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl tracking-tightest mb-2">
+                            Raka Pratama, S.T.
+                        </h3>
+                        <p class="text-sm opacity-70 leading-relaxed mb-5">
+                            Arsitek &amp; penikmat kopi pagi yang percaya bahwa rumah terbaik dibangun dari kesabaran dan tawa bersama.
+                        </p>
+                    </div>
+
+                    <div class="pt-5 border-t border-current/10 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider opacity-50">Putra Pertama dari</p>
+                            <p class="text-xs sm:text-sm font-medium mt-0.5">Bpk. Hendra Pratama &amp; Ibu Ratna Dewi</p>
+                        </div>
+                        <a 
+                            href="https://instagram.com/rakapratama" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black/[0.05] dark:bg-white/[0.07] hover:bg-champagne hover:text-obsidian text-xs font-medium transition-colors"
+                        >
+                            <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                            <span>@rakapratama</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kartu Mempelai Wanita (6 Kolom) -->
+                <div class="md:col-span-6 bento-card rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <!-- Monogram Geometris Modern A -->
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sage/30 to-champagne/20 border border-sage/40 flex items-center justify-center">
+                                <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none">
+                                    <circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.4"/>
+                                    <path d="M16.5 33L24 15L31.5 33M19 27.5H29" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-black/[0.05] dark:bg-white/[0.06] text-[11px] uppercase tracking-widest font-medium">
+                                The Bride
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl tracking-tightest mb-2">
+                            Alya Kirana, M.Ds.
+                        </h3>
+                        <p class="text-sm opacity-70 leading-relaxed mb-5">
+                            Desainer produk &amp; kurator ruang seni yang menyukai ketenangan senja serta cerita-cerita sederhana.
+                        </p>
+                    </div>
+
+                    <div class="pt-5 border-t border-current/10 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider opacity-50">Putri Bungsu dari</p>
+                            <p class="text-xs sm:text-sm font-medium mt-0.5">Bpk. Irwan Kusuma &amp; Ibu Sari Wulandari</p>
+                        </div>
+                        <a 
+                            href="https://instagram.com/alyakirana" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black/[0.05] dark:bg-white/[0.07] hover:bg-sage hover:text-obsidian text-xs font-medium transition-colors"
+                        >
+                            <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                            <span>@alyakirana</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION C: DETAIL ACARA (DUAL BENTO CARDS + .ICS + MAPS) -->
+        <section id="sec-acara" class="pt-4">
+            <div class="flex items-end justify-between mb-4 px-1 reveal">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-sage font-semibold">Schedule &amp; Venue</p>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tightest">Rangkaian Acara</h2>
+                </div>
+                <span class="text-xs opacity-55 font-mono">02 / JADWAL</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                <!-- Bento Akad Nikah -->
+                <div class="bento-card rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-champagne/20 text-champagne text-xs font-semibold">
+                                <i data-lucide="gem" class="w-3.5 h-3.5"></i>
+                                <span>Sesi Pertama</span>
+                            </span>
+                            <span class="font-mono text-xs opacity-50">08:00 WIB</span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-3xl tracking-tightest mb-4">Akad Nikah</h3>
+
+                        <div class="space-y-3 text-sm opacity-80 mb-7">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="calendar" class="w-4 h-4 text-sage shrink-0"></i>
+                                <span>Senin, 20 September 2027</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="clock" class="w-4 h-4 text-sage shrink-0"></i>
+                                <span>08.00 – 10.00 WIB</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-sage shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold opacity-100">Glass House, Menteng</p>
+                                    <p class="text-xs opacity-70 mt-0.5">Jl. Teuku Umar No. 42, Menteng, Jakarta Pusat</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 border-t border-current/10">
+                        <a 
+                            href="https://maps.google.com/?q=Menteng+Jakarta+Pusat" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-obsidian text-alabaster dark:bg-champagne dark:text-obsidian text-xs font-semibold hover:opacity-90 transition-opacity"
+                        >
+                            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                            <span>Buka Google Maps</span>
+                        </a>
+                        <button 
+                            onclick="downloadCalendarICS('Akad Nikah Raka & Alya', '20270920T080000', '20270920T100000', 'Glass House, Menteng, Jakarta Pusat')"
+                            class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-black/[0.06] dark:bg-white/[0.08] hover:bg-sage hover:text-obsidian text-xs font-semibold transition-colors"
+                        >
+                            <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                            <span>Simpan ke Kalender (.ics)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bento Resepsi -->
+                <div class="bento-card rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage/20 text-sage text-xs font-semibold">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span>Sesi Kedua</span>
+                            </span>
+                            <span class="font-mono text-xs opacity-50">11:30 WIB</span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-3xl tracking-tightest mb-4">Resepsi Pernikahan</h3>
+
+                        <div class="space-y-3 text-sm opacity-80 mb-7">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="calendar" class="w-4 h-4 text-champagne shrink-0"></i>
+                                <span>Senin, 20 September 2027</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="clock" class="w-4 h-4 text-champagne shrink-0"></i>
+                                <span>11.30 – 14.00 WIB</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-champagne shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-semibold opacity-100">Glass House, Menteng</p>
+                                    <p class="text-xs opacity-70 mt-0.5">Jl. Teuku Umar No. 42, Menteng, Jakarta Pusat</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 border-t border-current/10">
+                        <a 
+                            href="https://maps.google.com/?q=Menteng+Jakarta+Pusat" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-obsidian text-alabaster dark:bg-sage dark:text-obsidian text-xs font-semibold hover:opacity-90 transition-opacity"
+                        >
+                            <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
+                            <span>Buka Google Maps</span>
+                        </a>
+                        <button 
+                            onclick="downloadCalendarICS('Resepsi Pernikahan Raka & Alya', '20270920T113000', '20270920T140000', 'Glass House, Menteng, Jakarta Pusat')"
+                            class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-black/[0.06] dark:bg-white/[0.08] hover:bg-champagne hover:text-obsidian text-xs font-semibold transition-colors"
+                        >
+                            <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                            <span>Simpan ke Kalender (.ics)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION D: TIMELINE KISAH CINTA (3 FASE SLEEK STEPPER) -->
+        <section id="sec-timeline" class="pt-4">
+            <div class="flex items-end justify-between mb-4 px-1 reveal">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-sage font-semibold">Our Narrative</p>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tightest">Kisah Singkat</h2>
+                </div>
+                <span class="text-xs opacity-55 font-mono">03 / TIMELINE</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Fase 1 -->
+                <div class="bento-card rounded-[2rem] p-6 sm:p-7 reveal">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-8 h-8 rounded-full bg-champagne/20 text-champagne font-mono text-xs font-bold flex items-center justify-center">01</span>
+                        <span class="font-mono text-xs opacity-50">OKTOBER 2023</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl tracking-tight mb-2">Pertemuan Pertama</h3>
+                    <p class="text-sm opacity-70 leading-relaxed">
+                        Berawal dari kolaborasi proyek desain arsitektur di Jakarta Selatan yang mempertemukan dua sudut pandang berbeda menjadi satu frekuensi.
+                    </p>
+                </div>
+
+                <!-- Fase 2 -->
+                <div class="bento-card rounded-[2rem] p-6 sm:p-7 reveal">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-8 h-8 rounded-full bg-sage/20 text-sage font-mono text-xs font-bold flex items-center justify-center">02</span>
+                        <span class="font-mono text-xs opacity-50">DESEMBER 2025</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl tracking-tight mb-2">Komitmen &amp; Lamaran</h3>
+                    <p class="text-sm opacity-70 leading-relaxed">
+                        Setelah dua tahun bertumbuh bersama, Raka memantapkan hati untuk melamar Alya di hadapan kedua keluarga besar dengan penuh kehangatan.
+                    </p>
+                </div>
+
+                <!-- Fase 3 -->
+                <div class="bento-card rounded-[2rem] p-6 sm:p-7 reveal">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-8 h-8 rounded-full bg-champagne text-obsidian font-mono text-xs font-bold flex items-center justify-center">03</span>
+                        <span class="font-mono text-xs text-sage font-semibold">20 SEP 2027</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl tracking-tight mb-2">Menuju Pelaminan</h3>
+                    <p class="text-sm opacity-70 leading-relaxed">
+                        Hari di mana janji suci diucapkan di Glass House Menteng, menandai awal perjalanan seumur hidup kami berdua.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION E: GALERI MOMEN MODERN (DUOTONE SVG + LIGHTBOX) -->
+        <section id="sec-galeri" class="pt-4">
+            <div class="flex items-end justify-between mb-4 px-1 reveal">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-sage font-semibold">Visual Frames</p>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tightest">Galeri Momen</h2>
+                </div>
+                <span class="text-xs opacity-55 font-mono">04 / GALERI</span>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 reveal">
+                <!-- Frame 1 -->
+                <button onclick="openGalleryModal(0)" class="bento-card rounded-[1.75rem] p-3 text-left group focus:outline-none">
+                    <div class="aspect-[4/5] rounded-2xl bg-gradient-to-br from-neutral-800 to-neutral-950 overflow-hidden flex items-center justify-center relative">
+                        <svg viewBox="0 0 200 250" class="w-full h-full group-hover:scale-105 transition-transform duration-500" fill="none">
+                            <circle cx="100" cy="105" r="56" fill="#E2D4B7" fill-opacity="0.18"/>
+                            <circle cx="86" cy="112" r="18" stroke="#E2D4B7" stroke-width="2"/>
+                            <circle cx="114" cy="112" r="18" stroke="#8FA893" stroke-width="2"/>
+                            <line x1="40" y1="195" x2="160" y2="195" stroke="#F5F5F7" stroke-opacity="0.25"/>
+                            <text x="100" y="216" text-anchor="middle" fill="#E2D4B7" font-family="Space Grotesk, sans-serif" font-size="10" letter-spacing="3">FRAME 01</text>
+                        </svg>
+                    </div>
+                    <p class="font-display font-semibold text-sm mt-2.5 px-1">Harmoni Awal</p>
+                    <p class="text-[11px] opacity-55 px-1">Jakarta, 2024</p>
+                </button>
+
+                <!-- Frame 2 -->
+                <button onclick="openGalleryModal(1)" class="bento-card rounded-[1.75rem] p-3 text-left group focus:outline-none">
+                    <div class="aspect-[4/5] rounded-2xl bg-gradient-to-br from-[#1C2420] to-[#0E0F12] overflow-hidden flex items-center justify-center relative">
+                        <svg viewBox="0 0 200 250" class="w-full h-full group-hover:scale-105 transition-transform duration-500" fill="none">
+                            <rect x="42" y="42" width="116" height="146" rx="58" stroke="#8FA893" stroke-width="1.8"/>
+                            <circle cx="100" cy="115" r="28" fill="#8FA893" fill-opacity="0.25"/>
+                            <path d="M75 165C82 142 90 132 100 132C110 132 118 142 125 165" stroke="#F5F5F7" stroke-width="1.8"/>
+                            <text x="100" y="216" text-anchor="middle" fill="#8FA893" font-family="Space Grotesk, sans-serif" font-size="10" letter-spacing="3">FRAME 02</text>
+                        </svg>
+                    </div>
+                    <p class="font-display font-semibold text-sm mt-2.5 px-1">Ruang Teduh</p>
+                    <p class="text-[11px] opacity-55 px-1">Bandung, 2025</p>
+                </button>
+
+                <!-- Frame 3 -->
+                <button onclick="openGalleryModal(2)" class="bento-card rounded-[1.75rem] p-3 text-left group focus:outline-none">
+                    <div class="aspect-[4/5] rounded-2xl bg-gradient-to-br from-[#23201B] to-[#0E0F12] overflow-hidden flex items-center justify-center relative">
+                        <svg viewBox="0 0 200 250" class="w-full h-full group-hover:scale-105 transition-transform duration-500" fill="none">
+                            <polygon points="100,48 152,148 48,148" stroke="#E2D4B7" stroke-width="1.8" fill="#E2D4B7" fill-opacity="0.08"/>
+                            <circle cx="100" cy="115" r="16" fill="#E2D4B7"/>
+                            <text x="100" y="216" text-anchor="middle" fill="#E2D4B7" font-family="Space Grotesk, sans-serif" font-size="10" letter-spacing="3">FRAME 03</text>
+                        </svg>
+                    </div>
+                    <p class="font-display font-semibold text-sm mt-2.5 px-1">Janji Dua Hati</p>
+                    <p class="text-[11px] opacity-55 px-1">Menteng, 2026</p>
+                </button>
+
+                <!-- Frame 4 -->
+                <button onclick="openGalleryModal(3)" class="bento-card rounded-[1.75rem] p-3 text-left group focus:outline-none">
+                    <div class="aspect-[4/5] rounded-2xl bg-gradient-to-br from-neutral-900 to-[#181D1A] overflow-hidden flex items-center justify-center relative">
+                        <svg viewBox="0 0 200 250" class="w-full h-full group-hover:scale-105 transition-transform duration-500" fill="none">
+                            <circle cx="100" cy="110" r="46" stroke="#F5F5F7" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+                            <text x="100" y="106" text-anchor="middle" fill="#F5F5F7" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="22">R &amp; A</text>
+                            <text x="100" y="126" text-anchor="middle" fill="#8FA893" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="2">20.09.2027</text>
+                            <text x="100" y="216" text-anchor="middle" fill="#8FA893" font-family="Space Grotesk, sans-serif" font-size="10" letter-spacing="3">FRAME 04</text>
+                        </svg>
+                    </div>
+                    <p class="font-display font-semibold text-sm mt-2.5 px-1">Selamanya</p>
+                    <p class="text-[11px] opacity-55 px-1">Jakarta, 2027</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION F: AMPLOP DIGITAL (MODERN BANK CARD STYLE) -->
+        <section id="sec-amplop" class="pt-4">
+            <div class="flex items-end justify-between mb-4 px-1 reveal">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-sage font-semibold">Digital Gift</p>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tightest">Amplop Digital</h2>
+                </div>
+                <span class="text-xs opacity-55 font-mono">05 / KADO</span>
+            </div>
+
+            <div class="bento-card rounded-[2rem] p-6 sm:p-8 reveal">
+                <p class="text-sm opacity-70 max-w-2xl mb-7 leading-relaxed">
+                    Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya secara nontunai melalui rekening berikut:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Kartu Debit Digital BCA -->
+                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#16181D] via-[#1E222B] to-[#111317] text-alabaster p-7 border border-white/15 shadow-2xl">
+                        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-champagne/15 blur-2xl pointer-events-none"></div>
+                        <div class="flex items-center justify-between mb-8">
+                            <span class="font-display font-bold text-xl tracking-wider text-champagne">BCA</span>
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-5 rounded bg-champagne/25 border border-champagne/40"></span>
+                                <i data-lucide="wifi" class="w-4 h-4 text-white/50 rotate-90"></i>
+                            </div>
+                        </div>
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-white/50">Nomor Rekening</p>
+                        <p class="font-mono text-xl sm:text-2xl font-semibold tracking-widest mt-1">8830912456</p>
+                        <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-white/10">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-wider text-white/45">Pemilik Rekening</p>
+                                <p class="text-xs sm:text-sm font-medium text-champagne">Raka Pratama</p>
+                            </div>
+                            <button 
+                                onclick="copyTextToClipboard('8830912456', 'Nomor rekening BCA')"
+                                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-champagne hover:bg-alabaster text-obsidian text-xs font-semibold transition-colors active:scale-95"
+                            >
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Salin Nomor</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Debit Digital Mandiri -->
+                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#18221D] via-[#212E27] to-[#111714] text-alabaster p-7 border border-white/15 shadow-2xl">
+                        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-sage/20 blur-2xl pointer-events-none"></div>
+                        <div class="flex items-center justify-between mb-8">
+                            <span class="font-display font-bold text-xl tracking-wider text-sage">MANDIRI</span>
+                            <div class="flex items-center gap-2">
+                                <span class="w-8 h-5 rounded bg-sage/25 border border-sage/40"></span>
+                                <i data-lucide="wifi" class="w-4 h-4 text-white/50 rotate-90"></i>
+                            </div>
+                        </div>
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-white/50">Nomor Rekening</p>
+                        <p class="font-mono text-xl sm:text-2xl font-semibold tracking-widest mt-1">1240098765432</p>
+                        <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-white/10">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-wider text-white/45">Pemilik Rekening</p>
+                                <p class="text-xs sm:text-sm font-medium text-sage">Alya Kirana</p>
+                            </div>
+                            <button 
+                                onclick="copyTextToClipboard('1240098765432', 'Nomor rekening Mandiri')"
+                                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sage hover:bg-alabaster text-obsidian text-xs font-semibold transition-colors active:scale-95"
+                            >
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Salin Nomor</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION G: RSVP & UCAPAN REAL-TIME (BENTO SPLIT) -->
+        <section id="sec-rsvp" class="pt-4">
+            <div class="flex items-end justify-between mb-4 px-1 reveal">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-sage font-semibold">Confirmation &amp; Wishes</p>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tightest">RSVP &amp; Ucapan</h2>
+                </div>
+                <span class="text-xs opacity-55 font-mono">06 / BUKU TAMU</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+                <!-- Kolom Form RSVP (5 Kolom) -->
+                <form id="rsvp-form" class="lg:col-span-5 bento-card rounded-[2rem] p-6 sm:p-7 space-y-4 reveal">
+                    <div>
+                        <label for="input-name" class="block text-xs font-semibold uppercase tracking-wider opacity-70 mb-1.5">Nama Lengkap</label>
+                        <input 
+                            type="text" 
+                            id="input-name" 
+                            required 
+                            placeholder="Masukkan nama Anda"
+                            class="w-full rounded-2xl bg-black/[0.04] dark:bg-white/[0.05] border border-current/15 px-4 py-3 text-sm focus:outline-none focus:border-champagne transition-colors"
+                        >
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="input-status" class="block text-xs font-semibold uppercase tracking-wider opacity-70 mb-1.5">Kehadiran</label>
+                            <select 
+                                id="input-status"
+                                class="w-full rounded-2xl bg-black/[0.04] dark:bg-white/[0.05] border border-current/15 px-3.5 py-3 text-sm focus:outline-none focus:border-champagne"
+                            >
+                                <option value="Hadir" class="text-obsidian">Hadir</option>
+                                <option value="Tidak Hadir" class="text-obsidian">Tidak Hadir</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="input-guests" class="block text-xs font-semibold uppercase tracking-wider opacity-70 mb-1.5">Jumlah Tamu</label>
+                            <select 
+                                id="input-guests"
+                                class="w-full rounded-2xl bg-black/[0.04] dark:bg-white/[0.05] border border-current/15 px-3.5 py-3 text-sm focus:outline-none focus:border-champagne"
+                            >
+                                <option value="1 Orang" class="text-obsidian">1 Orang</option>
+                                <option value="2 Orang" class="text-obsidian">2 Orang</option>
+                                <option value="3 Orang" class="text-obsidian">3 Orang</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="input-message" class="block text-xs font-semibold uppercase tracking-wider opacity-70 mb-1.5">Pesan &amp; Doa</label>
+                        <textarea 
+                            id="input-message" 
+                            rows="3" 
+                            required 
+                            placeholder="Tuliskan doa restu untuk Raka & Alya..."
+                            class="w-full rounded-2xl bg-black/[0.04] dark:bg-white/[0.05] border border-current/15 px-4 py-3 text-sm focus:outline-none focus:border-champagne resize-none"
+                        ></textarea>
+                    </div>
+
+                    <button 
+                        type="submit"
+                        class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-obsidian text-alabaster dark:bg-champagne dark:text-obsidian font-semibold text-xs uppercase tracking-widest py-3.5 px-6 hover:opacity-90 transition-opacity active:scale-[0.98]"
+                    >
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        <span>Kirim Konfirmasi</span>
+                    </button>
+                </form>
+
+                <!-- Kolom Daftar Ucapan Real-Time (7 Kolom) -->
+                <div class="lg:col-span-7 bento-card rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between reveal">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-display font-bold text-xl tracking-tight">Ucapan Terbaru</h3>
+                        <span id="wishes-count" class="font-mono text-xs px-3 py-1 rounded-full bg-sage/20 text-sage font-semibold">0 Ucapan</span>
+                    </div>
+
+                    <div id="wishes-container" class="space-y-3 max-h-[370px] overflow-y-auto pr-1">
+                        <!-- Dirender melalui JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER MINIMALIS -->
+        <footer class="pt-10 pb-4 text-center opacity-55">
+            <p class="font-display font-bold text-lg tracking-tightest">RAKA &amp; ALYA</p>
+            <p class="text-[11px] font-mono tracking-widest mt-1">20.09.2027 &bull; JAKARTA</p>
+        </footer>
+    </main>
+
+    <!-- =========================================================
+         3. FLOATING BOTTOM NAVIGATION DOCK (macOS / iOS PILL BAR)
+    ========================================================== -->
+    <nav aria-label="Floating Dock" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[95vw]">
+        <div class="floating-dock rounded-full px-2.5 py-2 flex items-center gap-1 sm:gap-1.5">
+            <!-- Tombol Buka Cover Kembali -->
+            <button onclick="reopenCover()" title="Sampul" class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </button>
+            <a href="#sec-mempelai" title="Mempelai" class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
+                <i data-lucide="users" class="w-4 h-4"></i>
+            </a>
+            <a href="#sec-acara" title="Acara" class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
+                <i data-lucide="calendar" class="w-4 h-4"></i>
+            </a>
+            <a href="#sec-galeri" title="Galeri" class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
+                <i data-lucide="image" class="w-4 h-4"></i>
+            </a>
+            <a href="#sec-amplop" title="Amplop Digital" class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
+                <i data-lucide="gift" class="w-4 h-4"></i>
+            </a>
+            <a href="#sec-rsvp" title="RSVP & Ucapan" class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors">
+                <i data-lucide="message-square" class="w-4 h-4"></i>
+            </a>
+
+            <!-- Pemisah Vertikal -->
+            <span class="h-5 w-[1px] bg-current/15 mx-0.5"></span>
+
+            <!-- Kontrol Musik Ambient + Equalizer Bar -->
+            <button 
+                id="music-toggle-btn" 
+                onclick="toggleMusic()" 
+                title="Putar / Jeda Musik Ambient"
+                class="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-sage/20 text-sage hover:bg-sage hover:text-obsidian transition-colors"
+            >
+                <div id="eq-bars" class="flex items-end gap-[2px] h-3.5">
+                    <span class="eq-bar bg-current h-1.5"></span>
+                    <span class="eq-bar bg-current h-3"></span>
+                    <span class="eq-bar bg-current h-2"></span>
+                    <span class="eq-bar bg-current h-2.5"></span>
+                </div>
+                <span class="hidden sm:inline text-[11px] font-semibold">Audio</span>
+            </button>
+
+            <!-- Toggle Dark / Light Luxury Mode -->
+            <button 
+                id="theme-toggle-btn" 
+                onclick="toggleLuxuryTheme()" 
+                title="Ganti Tema Dark / Light"
+                class="p-2.5 rounded-full bg-champagne/20 text-champagne hover:bg-champagne hover:text-obsidian transition-colors"
+            >
+                <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MODAL LIGHTBOX GALERI -->
+    <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/90 backdrop-blur-xl p-5" onclick="closeGalleryModal()">
+        <div class="bento-card rounded-[2rem] max-w-md w-full p-5 text-alabaster relative" onclick="event.stopPropagation()">
+            <button onclick="closeGalleryModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-champagne hover:text-obsidian flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div id="modal-svg-slot" class="w-full rounded-2xl overflow-hidden mb-4"></div>
+            <h4 id="modal-title" class="font-display font-bold text-2xl tracking-tight"></h4>
+            <p id="modal-caption" class="text-xs text-white/65 mt-1 leading-relaxed"></p>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION MODERN -->
+    <div id="toast-pill" class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-6 opacity-0 pointer-events-none z-[60] floating-dock rounded-full px-5 py-3 flex items-center gap-2.5 text-xs font-medium">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-sage"></i>
+        <span id="toast-message">Berhasil disalin</span>
+    </div>
+
+    <!-- =========================================================
+         4. SCRIPT INTERAKTIVITAS LENGKAP
+    ========================================================== -->
+    <script>
+        lucide.createIcons();
+
+        /**
+         * 1. Parameter URL ?to=Nama+Tamu
+         */
+        function initGuestParameter() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestParam = urlParams.get('to');
+            const gateNameEl = document.getElementById('gate-guest-name');
+            const rsvpNameInput = document.getElementById('input-name');
+
+            if (guestParam && guestParam.trim() !== '') {
+                const formatted = guestParam.trim();
+                gateNameEl.textContent = formatted;
+                if (rsvpNameInput) rsvpNameInput.value = formatted;
+            }
+        }
+
+        /**
+         * 2. Toggle Dark / Light Luxury Mode
+         */
+        function toggleLuxuryTheme() {
+            const htmlEl = document.documentElement;
+            const iconEl = document.getElementById('theme-icon');
+            const isDark = htmlEl.classList.toggle('dark');
+
+            iconEl.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            lucide.createIcons();
+            showToast(isDark ? 'Mode Obsidian Gelap aktif' : 'Mode Alabaster Terang aktif');
+        }
+
+        /**
+         * 3. Web Audio API Ambient Synthesizer (Tanpa MP3 Eksternal)
+         */
+        let audioCtx = null;
+        let isPlaying = false;
+        let synthTimer = null;
+
+        // Akor ambient hangat (Cmaj9 -> Am9 -> Fmaj9 -> G6)
+        const ambientChords = [
+            [261.63, 329.63, 392.00, 493.88, 587.33],
+            [220.00, 261.63, 329.63, 392.00, 493.88],
+            [174.61, 220.00, 261.63, 329.63, 392.00],
+            [196.00, 246.94, 293.66, 329.63, 440.00]
+        ];
+        let stepIndex = 0;
+
+        function triggerPadChord(notes) {
+            if (!audioCtx || !isPlaying) return;
+            const now = audioCtx.currentTime;
+
+            notes.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(freq, now + i * 0.14);
+
+                gain.gain.setValueAtTime(0.0001, now + i * 0.14);
+                gain.gain.exponentialRampToValueAtTime(0.018, now + i * 0.14 + 0.7);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 3.4);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now + i * 0.14);
+                osc.stop(now + i * 0.14 + 3.6);
+            });
+        }
+
+        function startAmbientAudio() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                isPlaying = true;
+                document.getElementById('eq-bars').classList.add('eq-playing');
+
+                triggerPadChord(ambientChords[stepIndex]);
+                stepIndex = (stepIndex + 1) % ambientChords.length;
+
+                clearInterval(synthTimer);
+                synthTimer = setInterval(() => {
+                    if (isPlaying) {
+                        triggerPadChord(ambientChords[stepIndex]);
+                        stepIndex = (stepIndex + 1) % ambientChords.length;
+                    }
+                }, 3400);
+            } catch (err) {
+                console.warn('Web Audio API tidak tersedia:', err);
+            }
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                isPlaying = false;
+                clearInterval(synthTimer);
+                document.getElementById('eq-bars').classList.remove('eq-playing');
+                showToast('Audio dijeda');
+            } else {
+                startAmbientAudio();
+                showToast('Audio ambient diputar');
+            }
+        }
+
+        /**
+         * 4. Cover Gate Unlock & Reopen
+         */
+        document.getElementById('unlock-btn').addEventListener('click', () => {
+            document.getElementById('cover-gate').classList.add('unlocked');
+            document.body.classList.remove('gate-locked');
+            startAmbientAudio();
+            initScrollObserver();
+        });
+
+        function reopenCover() {
+            document.getElementById('cover-gate').classList.remove('unlocked');
+            document.body.classList.add('gate-locked');
+        }
+
+        /**
+         * 5. Live Countdown & Progress Bar (Target: 20 September 2027, 08:00 WIB)
+         */
+        const targetWeddingTime = new Date('2027-09-20T08:00:00+07:00').getTime();
+        const startReferenceTime = new Date('2026-01-01T00:00:00+07:00').getTime();
+
+        function updateLiveCountdown() {
+            const now = Date.now();
+            const distance = targetWeddingTime - now;
+
+            if (distance <= 0) {
+                ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => {
+                    document.getElementById(id).textContent = '00';
+                });
+                document.getElementById('cd-percent').textContent = '100%';
+                document.getElementById('cd-progress-bar').style.width = '100%';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+
+            // Hitung persentase progres menuju hari-H
+            const totalSpan = targetWeddingTime - startReferenceTime;
+            const elapsed = Math.max(0, now - startReferenceTime);
+            const pct = Math.min(99, Math.max(5, Math.round((elapsed / totalSpan) * 100)));
+            document.getElementById('cd-percent').textContent = `${pct}%`;
+            document.getElementById('cd-progress-bar').style.width = `${pct}%`;
+        }
+        setInterval(updateLiveCountdown, 1000);
+        updateLiveCountdown();
+
+        /**
+         * 6. Unduh File Kalender (.ics) Valid
+         */
+        function downloadCalendarICS(summary, dtStart, dtEnd, location) {
+            const icsLines = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Raka & Alya Wedding//ID',
+                'CALSCALE:GREGORIAN',
+                'BEGIN:VEVENT',
+                `DTSTART;TZID=Asia/Jakarta:${dtStart}`,
+                `DTEND;TZID=Asia/Jakarta:${dtEnd}`,
+                `SUMMARY:${summary}`,
+                `LOCATION:${location}`,
+                'DESCRIPTION:Undangan Pernikahan Raka Pratama & Alya Kirana di Glass House, Menteng, Jakarta.',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsLines], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `${summary.replace(/[^a-zA-Z0-9]/g, '_')}.ics`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+
+            showToast('File kalender (.ics) berhasil diunduh');
+        }
+
+        /**
+         * 7. Modal Lightbox Galeri Duotone Modern
+         */
+        const galleryFrames = [
+            {
+                title: 'Harmoni Awal — Jakarta, 2024',
+                caption: 'Dua garis yang bertemu di titik yang tepat, memulai obrolan panjang tanpa jeda.',
+                bg: 'bg-gradient-to-br from-neutral-800 to-neutral-950',
+                svg: `<svg viewBox="0 0 200 220" class="w-full h-64" fill="none"><circle cx="100" cy="100" r="56" fill="#E2D4B7" fill-opacity="0.18"/><circle cx="86" cy="106" r="18" stroke="#E2D4B7" stroke-width="2"/><circle cx="114" cy="106" r="18" stroke="#8FA893" stroke-width="2"/></svg>`
+            },
+            {
+                title: 'Ruang Teduh — Bandung, 2025',
+                caption: 'Menemukan ketenangan di tengah riuhnya dunia setiap kali berjalan beriringan.',
+                bg: 'bg-gradient-to-br from-[#1C2420] to-[#0E0F12]',
+                svg: `<svg viewBox="0 0 200 220" class="w-full h-64" fill="none"><rect x="42" y="32" width="116" height="146" rx="58" stroke="#8FA893" stroke-width="1.8"/><circle cx="100" cy="105" r="28" fill="#8FA893" fill-opacity="0.25"/></svg>`
+            },
+            {
+                title: 'Janji Dua Hati — Menteng, 2026',
+                caption: 'Sebuah komitmen yang diikat dengan restu kedua orang tua dan keluarga tercinta.',
+                bg: 'bg-gradient-to-br from-[#23201B] to-[#0E0F12]',
+                svg: `<svg viewBox="0 0 200 220" class="w-full h-64" fill="none"><polygon points="100,38 152,138 48,138" stroke="#E2D4B7" stroke-width="1.8" fill="#E2D4B7" fill-opacity="0.08"/><circle cx="100" cy="105" r="16" fill="#E2D4B7"/></svg>`
+            },
+            {
+                title: 'Selamanya — 20.09.2027',
+                caption: 'Awal dari babak baru yang akan kami tulis bersama sepanjang usia.',
+                bg: 'bg-gradient-to-br from-neutral-900 to-[#181D1A]',
+                svg: `<svg viewBox="0 0 200 220" class="w-full h-64" fill="none"><circle cx="100" cy="105" r="50" stroke="#F5F5F7" stroke-opacity="0.2" stroke-dasharray="4 4"/><text x="100" y="112" text-anchor="middle" fill="#F5F5F7" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="24">R &amp; A</text></svg>`
+            }
+        ];
+
+        function openGalleryModal(idx) {
+            const frame = galleryFrames[idx];
+            const modal = document.getElementById('gallery-modal');
+            const slot = document.getElementById('modal-svg-slot');
+
+            slot.className = `w-full rounded-2xl overflow-hidden mb-4 flex items-center justify-center ${frame.bg}`;
+            slot.innerHTML = frame.svg;
+            document.getElementById('modal-title').textContent = frame.title;
+            document.getElementById('modal-caption').textContent = frame.caption;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGalleryModal() {
+            const modal = document.getElementById('gallery-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * 8. Salin Rekening + Toast Notifikasi
+         */
+        let toastTimeout;
+        function showToast(text) {
+            const toast = document.getElementById('toast-pill');
+            document.getElementById('toast-message').textContent = text;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        function copyTextToClipboard(value, label) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = value;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(`${label} berhasil disalin!`);
+            } catch (err) {
+                showToast('Gagal menyalin nomor rekening');
+            }
+        }
+
+        /**
+         * 9. RSVP & Ucapan Real-Time (localStorage + Inisial Avatar)
+         */
+        const STORAGE_KEY = 'bento_wedding_raka_alya_rsvp_v1';
+        const defaultWishes = [
+            {
+                name: 'Dimas Aditya',
+                status: 'Hadir',
+                guests: '2 Orang',
+                message: 'Selamat menempuh hidup baru Raka & Alya! Semoga selalu menjadi pasangan yang saling menguatkan dan penuh kebahagiaan.',
+                time: 'Baru saja'
+            },
+            {
+                name: 'Clarissa Putri',
+                status: 'Hadir',
+                guests: '1 Orang',
+                message: 'Happy wedding Alya sayang dan Raka! Sampai jumpa di Glass House Menteng!',
+                time: '1 jam lalu'
+            },
+            {
+                name: 'Reza Mahendra',
+                status: 'Tidak Hadir',
+                guests: '0 Orang',
+                message: 'Selamat berbahagia bro Raka & Alya. Mohon maaf belum bisa hadir langsung karena dinas luar negeri, doa terbaik menyertai kalian.',
+                time: 'Kemarin'
+            }
+        ];
+
+        function loadWishes() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                return saved ? JSON.parse(saved) : defaultWishes;
+            } catch {
+                return defaultWishes;
+            }
+        }
+
+        function saveWishes(list) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            } catch (err) {
+                console.warn(err);
+            }
+        }
+
+        function getInitials(fullName) {
+            return fullName
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(word => word[0]?.toUpperCase() || '')
+                .join('') || 'T';
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function renderWishesList() {
+            const wishes = loadWishes();
+            const container = document.getElementById('wishes-container');
+            const counter = document.getElementById('wishes-count');
+
+            counter.textContent = `${wishes.length} Ucapan`;
+            container.innerHTML = '';
+
+            wishes.forEach(item => {
+                const isAttending = item.status === 'Hadir';
+                const badgeStyle = isAttending
+                    ? 'bg-sage/20 text-sage border-sage/30'
+                    : 'bg-champagne/15 text-champagne border-champagne/30';
+
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl bg-black/[0.03] dark:bg-white/[0.035] border border-current/10 p-4 flex items-start gap-3.5';
+                card.innerHTML = `
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-champagne/30 to-sage/30 border border-current/15 flex items-center justify-center font-display font-bold text-xs shrink-0">
+                        ${escapeHTML(getInitials(item.name))}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <div>
+                                <h4 class="font-semibold text-sm truncate">${escapeHTML(item.name)}</h4>
+                                <p class="text-[11px] opacity-50">${escapeHTML(item.time)} &bull; ${escapeHTML(item.guests)}</p>
+                            </div>
+                            <span class="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${badgeStyle}">
+                                ${escapeHTML(item.status)}
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm opacity-80 leading-relaxed mt-1.5">${escapeHTML(item.message)}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById('input-name').value.trim();
+            const statusVal = document.getElementById('input-status').value;
+            const guestsVal = document.getElementById('input-guests').value;
+            const messageVal = document.getElementById('input-message').value.trim();
+
+            if (!nameVal || !messageVal) return;
+
+            const currentList = loadWishes();
+            currentList.unshift({
+                name: nameVal,
+                status: statusVal,
+                guests: statusVal === 'Tidak Hadir' ? '0 Orang' : guestsVal,
+                message: messageVal,
+                time: 'Baru saja'
+            });
+
+            saveWishes(currentList);
+            renderWishesList();
+            document.getElementById('input-message').value = '';
+            showToast('Konfirmasi kehadiran & doa Anda tersimpan!');
+        });
+
+        /**
+         * 10. Scroll Reveal dengan IntersectionObserver
+         */
+        function initScrollObserver() {
+            const revealEls = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            revealEls.forEach(el => observer.observe(el));
+        }
+
+        // Jalankan inisialisasi awal
+        initGuestParameter();
+        renderWishesList();
+        initScrollObserver();
+    </script>
+</body>
+</html>
